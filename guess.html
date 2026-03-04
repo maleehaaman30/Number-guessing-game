@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Number Game</title>
+    <link rel="stylesheet" href="guess.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Guess The Number (1 - 10)</h2>
+        <p>You have 3 attempts</p>
+
+        <input type="number" id="guess" min="1" max="10">
+        <br><br>
+        <button onclick="checkGuess()">Submit</button>
+
+        <p id="message"></p>
+        <p id="attemptsLeft"></p>
+    </div>
+
+    <script>
+        let randomNumber = Math.floor(Math.random() * 10) + 1;
+        let attempts = 3;
+
+        function checkGuess() {
+            let userGuess = document.getElementById("guess").value;
+            let message = document.getElementById("message");
+            let attemptsText = document.getElementById("attemptsLeft");
+
+            if (attempts > 0) {
+
+                if (userGuess == randomNumber) {
+                    message.innerHTML = "Correct! You Win!";
+                    attempts = 0;
+                }
+                else if (userGuess > randomNumber) {
+                    attempts--;
+                    message.innerHTML = "Too High!";
+                }
+                else {
+                    attempts--;
+                    message.innerHTML = "Too Low!";
+                }
+
+                attemptsText.innerHTML = "Attempts Left: " + attempts;
+            }
+
+            if (attempts == 0 && userGuess != randomNumber) {
+                message.innerHTML = "You Lose! Number was " + randomNumber;
+            }
+        }
+    </script>
+
+</body>
+</html>
